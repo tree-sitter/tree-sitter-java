@@ -1796,6 +1796,70 @@ switch (c) {
         (block)))))
 
 ================================================================================
+instanceof with a final record pattern component
+================================================================================
+
+if (o instanceof Packet(final byte[] data)) {}
+
+--------------------------------------------------------------------------------
+
+(program
+  (if_statement
+    (parenthesized_expression
+      (instanceof_expression
+        (identifier)
+        (record_pattern
+          (identifier)
+          (record_pattern_body
+            (record_pattern_component
+              (array_type
+                (integral_type)
+                (dimensions))
+              (identifier))))))
+    (block)))
+
+================================================================================
+switch with a nested final record pattern component
+================================================================================
+
+switch (o) {
+    case Box(Point(int x, final var y)) -> {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_rule
+        (switch_label
+          (pattern
+            (record_pattern
+              (identifier)
+              (record_pattern_body
+                (record_pattern
+                  (identifier)
+                  (record_pattern_body
+                    (record_pattern_component
+                      (integral_type)
+                      (identifier))
+                    (record_pattern_component
+                      (type_identifier)
+                      (identifier))))))))
+        (block)))))
+
+================================================================================
+final record pattern component without a binding
+:error
+================================================================================
+
+if (o instanceof Packet(final byte[])) {}
+
+--------------------------------------------------------------------------------
+
+================================================================================
 switch with unnamed pattern
 ================================================================================
 
