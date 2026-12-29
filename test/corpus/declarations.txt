@@ -702,6 +702,60 @@ public class A {
         (constructor_body)))))
 
 ================================================================================
+Annotated receiver parameters
+================================================================================
+
+class Inner {
+  void marked(@Owned Inner this) {}
+  void withArgument(@Owned Inner this, @Owned String argument) {}
+  void regular(@Owned String argument) {}
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (receiver_parameter
+            (marker_annotation
+              (identifier))
+            (type_identifier)
+            (this)))
+        (block))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (receiver_parameter
+            (marker_annotation
+              (identifier))
+            (type_identifier)
+            (this))
+          (formal_parameter
+            (modifiers
+              (marker_annotation
+                (identifier)))
+            (type_identifier)
+            (identifier)))
+        (block))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (modifiers
+              (marker_annotation
+                (identifier)))
+            (type_identifier)
+            (identifier)))
+        (block)))))
+
+================================================================================
 throws
 ================================================================================
 
